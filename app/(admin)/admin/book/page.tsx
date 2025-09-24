@@ -18,7 +18,7 @@ function BookPage() {
   });
 
   // 🔹 API base URL (change according to your backend)
-  const API_URL = "https://localhost:7293/api/Books";
+  const API_URL = "http://localhost:3000/api/Books";
 
   // 🔹 Fetch all books on load
   useEffect(() => {

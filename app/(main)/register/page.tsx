@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import API from "api";
+import API from "@/api";
 
 export default function Register() {
   const [formData, setFormData] = useState({
@@ -17,7 +17,9 @@ export default function Register() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await API.post("/users", formData);
+      // const res = await API.post("/users", formData);
+      const res = await API.post("/auth/register", formData)
+
       alert("✅ User registered successfully");
     } catch (err: any) {
       alert("❌ " + (err.response?.data?.error || "Something went wrong"));

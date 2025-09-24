@@ -20,7 +20,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const res = await API.post("/auths/login", { email, password });
+      const res = await API.post("/auth/login", { email, password });
 
       // Save user + token in persistent Zustand
       login(res.data.user, res.data.token);
