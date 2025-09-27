@@ -34,3 +34,97 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+├── .gitignore
+├── README.md
+├── api.ts
+├── app
+    ├── (admin)
+    │   └── admin
+    │   │   ├── adminprofile
+    │   │       └── page.tsx
+    │   │   ├── book
+    │   │       └── page.tsx
+    │   │   ├── bookreport
+    │   │       └── page.tsx
+    │   │   ├── branch
+    │   │       └── page.tsx
+    │   │   ├── issuebook
+    │   │       └── page.tsx
+    │   │   ├── issuereport
+    │   │       └── page.tsx
+    │   │   ├── layout.tsx
+    │   │   ├── page.tsx
+    │   │   ├── penalty
+    │   │       └── page.tsx
+    │   │   ├── publication
+    │   │       └── page.tsx
+    │   │   ├── returnbook
+    │   │       └── page.tsx
+    │   │   ├── student
+    │   │       └── page.tsx
+    │   │   └── studentreport
+    │   │       └── page.tsx
+    ├── (main)
+    │   ├── about
+    │   │   └── page.tsx
+    │   ├── contact
+    │   │   └── page.tsx
+    │   ├── layout.tsx
+    │   ├── login
+    │   │   └── page.tsx
+    │   ├── page.tsx
+    │   ├── register
+    │   │   └── page.tsx
+    │   └── service
+    │   │   └── page.tsx
+    ├── (student)
+    │   └── student
+    │   │   ├── bookreport
+    │   │       └── page.tsx
+    │   │   ├── layout.tsx
+    │   │   ├── page.tsx
+    │   │   ├── penaltyreport
+    │   │       └── page.tsx
+    │   │   └── studentprofile
+    │   │       └── page.tsx
+    ├── (superadmin)
+    │   └── superadmin
+    │   │   ├── layout.tsx
+    │   │   ├── page.tsx
+    │   │   ├── role
+    │   │       └── page.tsx
+    │   │   ├── user
+    │   │       └── page.tsx
+    │   │   └── userrole
+    │   │       └── page.tsx
+    ├── api
+    │   └── auth
+    │   │   ├── login
+    │   │       └── route.ts
+    │   │   └── register
+    │   │       └── route.ts
+    ├── favicon.ico
+    ├── globals.css
+    ├── layout.tsx
+    └── lib
+    │   ├── auth
+    │       ├── controllers
+    │       │   └── authControllers.ts
+    │       ├── models
+    │       │   └── userModel.ts
+    │       └── utils.ts
+    │   └── db.ts
+├── eslint.config.mjs
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── postcss.config.mjs
+├── public
+    ├── file.svg
+    ├── globe.svg
+    ├── next.svg
+    ├── vercel.svg
+    └── window.svg
+├── store
+    └── useAuthStore.ts
+└── tsconfig.json
