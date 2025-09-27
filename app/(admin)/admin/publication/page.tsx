@@ -2,57 +2,46 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-// ✅ Match backend Publication class
+// ✅ Match MongoDB (`_id` instead of `id`)
 interface Publication {
-  id: number;
+  _id: string;
   name: string;
 }
 
 function PublicationPage() {
   const [publications, setPublications] = useState<Publication[]>([]);
   const [newPublication, setNewPublication] = useState<string>("");
-  const [editId, setEditId] = useState<number | null>(null);
+  const [editId, setEditId] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false); // ✅ Added
 
-  // 🔹 Replace this with your deployed backend URL
-  const API_URL = "https://localhost:7293/api/Publications";
+  const API_URL = "/api/Publications";
 
-  // Fetch publications
+  // Handle mounted (fix hydration mismatch)
   useEffect(() => {
+    setMounted(true);
     fetchPublications();
   }, []);
 
   const fetchPublications = async () => {
     try {
-      const res = await axios.get<Publication[]>(API_URL+"/GetPublications");
+      const res = await axios.get<Publication[]>(API_URL + "/GetPublications");
       setPublications(res.data);
     } catch (error) {
       console.error("Error fetching publications:", error);
     }
   };
 
-  // Add or Update Publication
   const savePublication = async () => {
     if (!newPublication.trim()) return;
-
     try {
       if (editId) {
-        // Update
-        await axios.put(API_URL+"/UpdatePublication", {
+        await axios.put(API_URL + "/UpdatePublication", {
           id: editId,
           name: newPublication,
         });
         setEditId(null);
       } else {
-        // Add
-        const newId =
-          publications.length > 0
-            ? Math.max(...publications.map((p) => p.id)) + 1
-            : 1;
-
-        await axios.post(API_URL+"/AddPublication", {
-          id: newId,
-          name: newPublication,
-        });
+        await axios.post(API_URL + "/AddPublication", { name: newPublication });
       }
       setNewPublication("");
       fetchPublications();
@@ -61,8 +50,7 @@ function PublicationPage() {
     }
   };
 
-  // Delete Publication
-  const deletePublication = async (id: number) => {
+  const deletePublication = async (id: string) => {
     try {
       await axios.delete(`${API_URL}/${id}`);
       fetchPublications();
@@ -71,15 +59,14 @@ function PublicationPage() {
     }
   };
 
-  // Start Editing
-  const startEdit = (id: number, name: string) => {
+  const startEdit = (id: string, name: string) => {
     setNewPublication(name);
     setEditId(id);
   };
 
   return (
     <div className="container mt-4">
-      <h2>Manage Publication</h2>
+      <h2>Manage Publications</h2>
 
       {/* Input + Button */}
       <div className="mb-3">
@@ -119,33 +106,35 @@ function PublicationPage() {
           </tr>
         </thead>
         <tbody>
-          {publications.length > 0 ? (
+          {!mounted ? (
+            <tr>
+              <td colSpan={3} className="text-center">Loading...</td>
+            </tr>
+          ) : publications.length > 0 ? (
             publications.map((pub) => (
-              <tr key={pub.id}>
-                <td>{pub.id}</td>
+              <tr key={pub._id}>
+                <td>{pub._id}</td>
                 <td>{pub.name}</td>
                 <td>
                   <button
                     className="btn btn-warning me-1"
-                    onClick={() => startEdit(pub.id, pub.name)}
+                    onClick={() => startEdit(pub._id, pub.name)}
                   >
                     Edit
                   </button>
                   <button
                     className="btn btn-danger me-1"
-                    onClick={() => deletePublication(pub.id)}
+                    onClick={() => deletePublication(pub._id)}
                   >
                     Delete
                   </button>
-                  <button className="btn btn-success">View</button>
+                  {/* <button className="btn btn-success">View</button> */}
                 </td>
               </tr>
             ))
           ) : (
             <tr>
-              <td colSpan={3} className="text-center">
-                No publications found
-              </td>
+              <td colSpan={3} className="text-center">No publications found</td>
             </tr>
           )}
         </tbody>
